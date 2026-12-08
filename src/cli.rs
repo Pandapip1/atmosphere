@@ -59,6 +59,7 @@ pub fn install(path: PathBuf) {
 		panic!("{} does not contain an env.kdl file!", path.display());
 	}
 
+	std::fs::create_dir_all(&environment_dir).unwrap();
 	let dest_path = environment_dir.join(path.file_name().unwrap());
 	copy_dir(path, &dest_path).unwrap();
 	println!(
